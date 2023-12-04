@@ -20,7 +20,7 @@ export default function MintTokens(props: ConnectionProps) {
 
     type FormType = {
         toAddress: string;
-        tokenId: string;
+        tokenID: string;
     };
     const form = useForm<FormType>({ mode: 'all' });
 
@@ -29,7 +29,7 @@ export default function MintTokens(props: ConnectionProps) {
         setTransactionError('');
 
         if (connection && account) {
-            const tx = mint(connection, account, data.tokenId, data.toAddress);
+            const tx = mint(connection, account, data.tokenID, data.toAddress);
             tx.then(setTxHash).catch((err: Error) => setTransactionError((err as Error).message));
         }
     }
@@ -39,8 +39,8 @@ export default function MintTokens(props: ConnectionProps) {
             <Form.Label>Step 1: Mint 100 tokens to an account</Form.Label>
             <Form.Group className="mb-3 text-center">
                 <Form.Label>Token ID</Form.Label>
-                <Form.Control {...form.register('tokenId', { required: true })} />
-                {form.formState.errors.tokenId && (
+                <Form.Control {...form.register('tokenID', { required: true })} />
+                {form.formState.errors.tokenID && (
                     <Alert key="info" variant="info">
                         {' '}
                         Token ID is required{' '}
