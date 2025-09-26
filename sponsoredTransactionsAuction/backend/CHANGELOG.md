@@ -1,6 +1,6 @@
 ## Unreleased changes
 
-- Update submodule link.
+- Update `rust-sdk` dependency and adjust project to be forward-compatible.
 
 ## 1.0.0
 
